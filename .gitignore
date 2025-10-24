@@ -1,0 +1,42 @@
+# Claude Code PM ignores
+.claude/context/*.md
+!.claude/context/project-overview.md
+!.claude/context/project-structure.md
+!.claude/context/tech-context.md
+!.claude/context/system-patterns.md
+!.claude/context/product-context.md
+!.claude/context/progress.md
+.claude/epics/*/updates/
+.claude/settings.local.json
+.claude/ccpm.config
+
+# OS ignores
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE ignores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+.pyenv
+.venv
+venv/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
