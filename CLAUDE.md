@@ -72,11 +72,31 @@ This is **Claude Code PM** - a comprehensive project management system for AI-as
 - Task files: `[issue-id].md` after GitHub sync
 - All names: lowercase with hyphens, no spaces or underscores
 
-### Path Standards
+### Path Standards (Critical for Privacy & Portability)
 - **Always use relative paths** from project root
-- Never include absolute paths with usernames
+- **Never include absolute paths with usernames** - Privacy protection
 - Cross-project references: `../project-name/file.js`
 - Internal references: `src/components/Button.tsx`
+- Prohibited: `/Users/username/project/` or `C:\Users\username\`
+- GitHub issues must only contain relative paths
+
+### Standard Patterns (Fail Fast, Trust System)
+- Check only essential prerequisites
+- Provide exact error messages: `❌ {What failed}: {Exact solution}`
+- Minimal output - show only what matters
+- Use smart defaults, ask rarely
+- Don't over-validate - trust that file system, git, and GitHub usually work
+
+### Frontmatter Requirements
+All `.claude/` markdown files must include:
+```yaml
+---
+created: YYYY-MM-DDTHH:MM:SSZ
+last_updated: YYYY-MM-DDTHH:MM:SSZ
+version: 1.0
+author: Claude Code PM System
+---
+```
 
 ### Command Development
 ```yaml
@@ -110,11 +130,11 @@ author: Claude Code PM System
 
 ## Agent Coordination Rules
 
-### Parallel Execution
-- Agents work on different file patterns simultaneously
-- File-level parallelism prevents conflicts
-- Coordination through git commits and progress files
-- Human resolution required for any conflicts
+### Parallel Execution Principles
+- **File-level parallelism** - Agents working on different files never conflict
+- **Explicit coordination** - When same file needed, coordinate explicitly
+- **Fail fast** - Surface conflicts immediately, don't try to be clever
+- **Human resolution** - Conflicts are resolved by humans, not agents
 
 ### Work Stream Assignment
 Each agent gets explicit file patterns from issue analysis:
@@ -123,12 +143,21 @@ Stream A: Database Layer
   Files: src/db/*, migrations/*
   Agent: backend-specialist
 ```
+Agents should only modify files in their assigned patterns.
 
 ### Communication Protocol
-- Agents coordinate through commits and progress files
-- Regular status updates in `.claude/epics/{name}/updates/`
-- Never attempt automatic merge resolution
-- Fail loudly and wait for human intervention
+- **Through commits** - Agents see each other's work via git log
+- **Through progress files** - Each stream maintains `.claude/epics/{name}/updates/{issue}/stream-{X}.md`
+- **Through analysis files** - The analysis file is the contract
+- **Never attempt automatic merge resolution**
+- **Fail loudly** - Report issues immediately, wait for human help
+
+### Coordination Best Practices
+1. **Commit early and often** - Smaller commits = fewer conflicts
+2. **Stay in your lane** - Only modify assigned files
+3. **Pull frequently** - Stay synchronized with other agents
+4. **Never force** - No `--force` flags ever
+5. **Atomic commits** - Single purpose, focused changes
 
 ## GitHub Integration
 
@@ -166,6 +195,12 @@ gh extension install yahsan2/gh-sub-issue
 - Clear, actionable error messages
 - Minimal output - show only what matters
 - Use smart defaults, ask rarely
+- Status indicators: ✅ Success (use sparingly), ❌ Error (always with solution), ⚠️ Warning (only if action needed)
+
+### Output Formats
+- Success: `✅ {Action} complete\n  - {Key result}\nNext: {Suggested action}`
+- Lists: `{Count} {items} found:\n- {item 1}: {detail}`
+- Progress: `{Action}... {current}/{total}`
 
 ## Context Management
 
@@ -219,6 +254,12 @@ Always run `/context:prime` at the start of work sessions to load project state 
 - **Context is King**: Maintain persistent context across sessions
 - **Parallel by Default**: Decompose work for simultaneous execution
 - **Fail Gracefully**: Clear errors with actionable solutions
+- **Privacy First**: Never expose absolute paths or user information
+- **Simple is not Simplistic**: Handle errors properly, trust happy paths
+
+## DateTime Handling
+Standard format for all timestamps: `date -u +"%Y-%m-%dT%H:%M:%SZ"`
+All `.claude/` files should use UTC timestamps in frontmatter.
 
 ## Getting Help
 
