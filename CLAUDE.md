@@ -1,12 +1,15 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+本文件为Claude Code (claude.ai/code)在此代码库中工作时提供指导。
 
-> Think carefully and implement the most concise solution that changes as little code as possible.
+> 请仔细思考并实施最简洁的解决方案，尽可能少地更改代码。
 
-## Project Overview
+## 语言设置
+**请始终使用中文进行沟通和文档记录**
 
-This is **Claude Code PM** - a comprehensive project management system for AI-assisted development using Claude Code. It transforms PRDs into GitHub issues and manages parallel agent execution with full traceability.
+## 项目概述
+
+这是 **Claude Code PM** - 一个使用Claude Code进行AI辅助开发的综合项目管理系统。它将PRD转换为GitHub issues，并管理并行代理执行，具有完整的可追溯性。
 
 ### Core Architecture
 
